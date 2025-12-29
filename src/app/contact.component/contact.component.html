@@ -1,0 +1,81 @@
+<div class="container mt-5 mb-5">
+
+  <h2 class="text-center mb-4">Contact Us</h2>
+
+  <div class="row">
+
+    <!-- Contact Form -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm p-4">
+
+        <h4 class="mb-3">Get in Touch</h4>
+
+        <form (ngSubmit)="submitForm()">
+
+          <div class="mb-3">
+            <label class="form-label">Full Name *</label>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="contact.name"
+                   name="name"
+                   required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email *</label>
+            <input type="email"
+                   class="form-control"
+                   [(ngModel)]="contact.email"
+                   name="email"
+                   required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="contact.phone"
+                   name="phone">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Message *</label>
+            <textarea class="form-control"
+                      rows="4"
+                      [(ngModel)]="contact.message"
+                      name="message"
+                      required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm p-4 h-100">
+
+        <h4 class="mb-3">Our Office</h4>
+
+        <p><strong>Company:</strong> Hajj & Umrah Booking System</p>
+        <p><strong>Address:</strong> Hyderabad, Telangana, India</p>
+        <p><strong>Email:</strong> support@hajjumrah.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+
+        <hr>
+
+        <h5 class="mb-3">Working Hours</h5>
+        <p>Monday – Saturday: 9:00 AM – 7:00 PM</p>
+        <p>Sunday: Closed</p>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

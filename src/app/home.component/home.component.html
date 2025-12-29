@@ -1,0 +1,42 @@
+<!-- SLIDER SECTION -->
+
+<div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+
+  <div class="carousel-inner">
+
+    <div
+      class="carousel-item"
+      *ngFor="let item of sliderImages; let i = index"
+      [class.active]="i === 0"
+    >
+      <img [src]="item.src" class="d-block w-100 banner-img">
+      
+      <div class="carousel-caption">
+        <h2 class="fw-bold">{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- SEARCH BOX -->
+<div class="search-box container text-center mt-4">
+  <h3 class="mb-3">Find Your Perfect Package</h3>
+
+  <input type="text" [(ngModel)]="searchText" class="form-control form-control-lg"
+         placeholder="Search by package name, duration, type...">
+
+  <button class="btn btn-primary btn-lg mt-3"
+        (click)="searchPackages()">
+  Search Packages
+</button>
+</div>

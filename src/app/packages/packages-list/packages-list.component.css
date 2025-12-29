@@ -1,0 +1,35 @@
+/* Fade animation on appear */
+:enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+:enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 600ms ease-out;
+}
+
+/* Card styling */
+.package-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Image settings */
+.package-card img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  transition: transform 0.4s ease;
+}
+
+/* Hover effects */
+.package-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.package-card:hover img {
+  transform: scale(1.08);
+}

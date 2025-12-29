@@ -1,0 +1,49 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">Available Packages</h2>
+
+  <!-- SEARCH BAR -->
+  <div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+      <input type="text"
+             [(ngModel)]="searchText"
+             (input)="filterPackages()"
+             class="form-control form-control-lg"
+             placeholder="Search Hajj, Umrah, duration, price...">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4"
+         *ngFor="let pkg of filteredPackages">
+         
+      <div class="card package-card h-100 shadow-sm">
+
+        <img [src]="pkg.imageUrl" class="card-img-top" alt="Package Image">
+
+        <div class="card-body">
+
+          <h5 class="card-title fw-bold">{{ pkg.packageName }}</h5>
+
+          <div class="mb-2">
+            <span class="badge bg-primary">{{ pkg.packageType }}</span>
+            <span class="badge bg-success ms-2">{{ pkg.duration }}</span>
+          </div>
+
+          <p class="mt-3 text-muted">{{ pkg.description }}</p>
+
+          <h5 class="text-danger fw-bold">₹ {{ pkg.pricePerPerson }}</h5>
+
+        </div>
+
+        <div class="card-footer bg-white">
+          <button class="btn btn-outline-primary w-100" [routerLink]="['/packages', pkg.packageId]">
+            View Details
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
